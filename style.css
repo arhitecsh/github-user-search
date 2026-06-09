@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: #f6f8fa;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 48px;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.24);
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #24292f;
+    margin-bottom: 36px;
+    font-size: 2rem;
+    font-weight: 600;
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    outline: none;
+    background: #ffffff;
+}
+
+.search-input:focus {
+    border-color: #0969da;
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.3);
+}
+
+.search-input::placeholder {
+    color: #6e7781;
+}
+
+.search-button {
+    padding: 12px 20px;
+    background-color: #2da44e;
+    color: white;
+    border: 1px solid rgba(113, 118, 123, 0.3);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.search-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.4s,
+        height 0.4s;
+}
+
+.search-button:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.search-button:hover {
+    background-color: #2c974b;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(45, 164, 78, 0.3);
+}
+
+.search-button:active {
+    transform: translateY(0);
+    background-color: #268540;
+}
+
+.user-info-container {
+    background: #f6f8fa;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid #d0d7de;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.user-info-container img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid #d0d7de;
+    margin-bottom: 20px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    animation: avatarFadeIn 0.6s ease-out 0.2s both;
+}
+
+@keyframes avatarFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.user-info-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.user-info-container span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #24292f;
+    margin-bottom: 12px;
+    animation: slideInUp 0.5s ease-out 0.3s both;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-info-container p {
+    color: #57606a;
+    font-size: 1rem;
+    line-height: 1.6;
+    animation: slideInUp 0.5s ease-out 0.4s both;
+}
+
+.repos-container {
+    margin-top: 32px;
+}
+
+.repo {
+    background: #ffffff;
+    padding: 16px 20px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+    animation: slideInLeft 0.4s ease-out both;
+    cursor: pointer;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.repo:hover {
+    background-color: #f6f8fa;
+    border-color: #0969da;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.repo::after {
+    content: "→";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: all 0.2s ease;
+    color: #0969da;
+    font-size: 1.2rem;
+}
+
+.repo:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.repo:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.repo:nth-child(3) {
+    animation-delay: 0.3s;
+}
+.repo:nth-child(4) {
+    animation-delay: 0.4s;
+}
+.repo:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.error-message {
+    background: #fff5f5;
+    color: #cf222e;
+    padding: 16px 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+    animation:
+        shake 0.5s ease,
+        fadeIn 0.4s ease;
+    border: 1px solid #ffa198;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-10px);
+    }
+    40% {
+        transform: translateX(10px);
+    }
+    60% {
+        transform: translateX(-6px);
+    }
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #d0d7de;
+    border-top-color: #0969da;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 32px 24px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .user-info-container {
+        padding: 24px 20px;
+    }
+
+    .user-info-container img {
+        width: 120px;
+        height: 120px;
+    }
+}
